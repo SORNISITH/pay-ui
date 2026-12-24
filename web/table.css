@@ -1,0 +1,10 @@
+/* joined columns, lines stay on the same height */
+:root { --width: 66rem; --bg: light-dark(#e9edf6, #10162b); --surface: light-dark(#fff, #182040); --text: light-dark(#111a3a, #e7ebfa); --muted: light-dark(#56607f, #a3aed0); --line: light-dark(#c4cce0, #34406b); --primary: light-dark(#1f3fbf, #9db2ff); --on-primary: light-dark(#fff, #10162b); --radius: 2px; }
+.plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); background: var(--surface); border: 2px solid var(--text); }
+.plan { display: grid; grid-row: span 4; grid-template-rows: subgrid; gap: .5rem; padding: 1.5rem 1.25rem; box-shadow: -1px 0 var(--line), 0 -1px var(--line); clip-path: inset(0); }
+.plan h2 { font-size: 1rem; }
+.price { font-size: 1.625rem; line-height: 1.15; letter-spacing: -.02em; padding-bottom: 1rem; }
+.features li { padding: .5rem 0; border-top: 1px solid var(--line); }
+.buy { align-self: end; width: 100%; margin-top: 1rem; }
+.plan.current { background: var(--primary); color: var(--on-primary); --line: color-mix(in srgb, currentColor 35%, transparent); }
+.plan.current .buy { background: var(--on-primary); color: var(--primary); opacity: 1; }

@@ -1,0 +1,13 @@
+/* one wide line per plan */
+:root { --bg: light-dark(#fff, #14201c); --text: light-dark(#17231f, #e4ece8); --muted: light-dark(#5b6b65, #9db0a8); --line: light-dark(#cfd9d5, #35473f); --primary: light-dark(#0f5a43, #8fd8bb); --on-primary: light-dark(#fff, #0c1f18); --tint: light-dark(#e6f1ec, #1c3029); }
+.plan { display: grid; grid-template-columns: 9rem 1fr 11rem 8rem; align-items: center; gap: .25rem 1.5rem; padding: 1.25rem 1rem; border-top: 1px solid var(--line); }
+.plan:last-child { border-bottom: 1px solid var(--line); }
+.plan.current { background: var(--tint); }
+.plan h2 { font-size: 1.25rem; }
+.plan > * { grid-row: 1; }
+.features { grid-column: 2; color: var(--muted); }
+.features li { display: inline; }
+.features li:not(:last-child)::after { content: ", "; }
+.price { grid-column: 3; font-size: 1.25rem; text-align: right; }
+.buy { grid-column: 4; }
+@media (max-width: 700px) { .plan { grid-template-columns: 1fr auto; padding-inline: .5rem; } .price { grid-column: 2; } .features { grid-column: 1 / -1; grid-row: 2; } .buy { grid-column: 1 / -1; grid-row: 3; margin-top: .5rem; } }

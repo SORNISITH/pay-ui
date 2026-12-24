@@ -1,0 +1,13 @@
+/* wide colored bands with a very big name */
+:root { --width: none; --bg: light-dark(#fff, #141b34); --text: light-dark(#17213f, #f2f4fb); --muted: light-dark(#55607f, #aab3cf); --line: light-dark(#17213f, #56618a); --primary: #17213f; --on-primary: #fff; --focus: currentColor; --radius: 99px; }
+main { padding: 0 0 3rem; }
+main > .top, .note, #mine { margin-inline: clamp(1.25rem, 6vw, 5rem); }
+main > .top { padding: 2rem 0 0; }
+.plan { display: grid; grid-template-columns: 1fr minmax(11rem, 18rem); align-items: end; gap: .5rem 2rem; padding: 2.25rem clamp(1.25rem, 6vw, 5rem); color: #17213f; background: #8ec5ff; }
+.plan:nth-child(3n+2) { background: #ffcc3d; }
+.plan:nth-child(3n) { background: #ff9f8c; }
+.plan h2 { grid-row: 1 / 3; align-self: center; font-size: clamp(2.75rem, 9vw, 6.5rem); font-weight: 900; line-height: .92; letter-spacing: -.055em; }
+.price { font-size: 1.375rem; }
+.features { grid-column: 2; }
+.buy { grid-column: 2; justify-self: start; padding-inline: 1.5rem; }
+@media (max-width: 640px) { .plan { grid-template-columns: 1fr; } .plan > * { grid-column: 1; grid-row: auto; } }

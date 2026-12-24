@@ -1,0 +1,34 @@
+:root { color-scheme: light dark; --danger: light-dark(#b3261e, #ff8a80); --ok: light-dark(#17693a, #7bd99a); --radius: 4px; --font: "Segoe UI Variable Text", "Avenir Next", "Noto Sans", Ubuntu, Cantarell, sans-serif; --display: var(--font); }
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+@media (min-width: 1000px) { :root { font-size: calc(100% * var(--scale, 1)); } }
+[hidden] { display: none !important; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--text); font: .875rem/1.5 var(--font); }
+main { max-width: var(--width, 58rem); margin: 0 auto; padding: 2.5rem 1.25rem; }
+.top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1.5rem; margin-bottom: 1.5rem; }
+h1, h2 { margin: 0; font-family: var(--display); line-height: 1.15; }
+h1 { font-size: 1.75rem; letter-spacing: -.02em; }
+h2 { font-size: 1.125rem; }
+a { color: inherit; text-underline-offset: .2em; text-decoration-color: var(--line); }
+a:hover { text-decoration-color: currentColor; }
+.muted { color: var(--muted); }
+button, .btn { display: inline-block; font: inherit; font-weight: 600; padding: .4375rem .875rem; border: 1px solid var(--line); border-radius: var(--radius); background: transparent; color: inherit; cursor: pointer; text-align: center; text-decoration: none; }
+button:hover:not(:disabled) { border-color: currentColor; }
+button:disabled { opacity: .6; cursor: default; }
+.primary { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+.primary:hover:not(:disabled) { filter: brightness(1.12); }
+:focus-visible { outline: 2px solid var(--focus, var(--primary)); outline-offset: 2px; }
+.note { margin: 0 0 1.25rem; font-weight: 600; }
+.bad { color: var(--danger); }
+.plan h2, .price { overflow-wrap: anywhere; }
+.price { font-weight: 700; font-variant-numeric: tabular-nums; }
+.features ul { margin: 0; padding: 0; list-style: none; }
+#mine { margin-top: 2.5rem; }
+#mine .top { margin-bottom: .5rem; }
+.payments { list-style: none; margin: 0; padding: 0; }
+.payments li { display: flex; flex-wrap: wrap; gap: .125rem 1.5rem; padding: .5rem 0; border-top: 1px solid var(--line); }
+.payments b { flex: 1 1 8rem; overflow-wrap: anywhere; }
+.current .buy { background: transparent; border-color: currentColor; color: inherit; opacity: 1; }
+.active { color: var(--ok); }
+.paused { color: var(--danger); }

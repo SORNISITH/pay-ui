@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" data-theme="{{.Theme}}" style="--scale:{{.Scale}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.Title}}</title>
+<link rel="stylesheet" href="{{.Base}}/page.css">
+<link rel="stylesheet" href="{{.Base}}/{{.Style}}.css">
+{{if .CSS}}<style>{{.CSS}}</style>{{end}}
+</head>
+<body>
+<main id="app" data-api="{{.API}}" data-login="{{.LoginURL}}"{{if .Many}} data-many{{end}} data-company="{{.Company}}"{{if .NoPlanChange}} data-no-plan-change{{end}}>
+  <div class="top"><h1>{{.Title}}</h1><a href="{{.HomeURL}}">Back</a></div>
+  <p id="note" class="note" role="status" hidden></p>
+  <div class="plans">{{range .Plans}}
+    <section class="plan" data-id="{{.ID}}" data-title="{{.Title}}"{{if .Subscription}} data-subscription{{end}}>
+      <h2>{{.Title}}</h2>
+      <div class="price">{{or .Price "See price"}}</div>
+      <div class="features">{{if .Features}}<ul>{{range .Features}}<li>{{.}}</li>{{end}}</ul>{{end}}</div>
+      <button type="button" class="primary buy" aria-label="Buy {{.Title}}" disabled>Buy{{if $.Company}} with {{$.Company}}{{end}}</button>
+    </section>{{end}}
+  </div>
+  <section id="mine" hidden>
+    <div class="top"><h2>Your payments</h2>{{if .Manage}}<button type="button" id="manage">{{if .NoPlanChange}}Change card or cancel{{else}}Change card, change plan or cancel{{end}}</button>{{end}}</div>
+    <ul id="payments" class="payments"></ul>
+  </section>
+</main>
+<script type="module" src="{{.Base}}/page.js"></script>
+</body>
+</html>

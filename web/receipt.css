@@ -1,0 +1,17 @@
+/* a printed receipt: dots lead from the name to the price */
+:root { --width: 27rem; --bg: light-dark(#7d9a8c, #26332d); --surface: light-dark(#fdfdfb, #e3e5df); --text: #22282a; --muted: #586164; --line: #a5adad; --primary: #22282a; --on-primary: #fff; --radius: 0; --danger: #a3231b; --ok: #17593a; --font: "Cascadia Mono", "SF Mono", Menlo, "DejaVu Sans Mono", "Liberation Mono", monospace; --tooth: .5rem; }
+body { font-size: .8125rem; }
+main { margin-block: 2.5rem; padding: 2rem 1.5rem 2.5rem; background: var(--surface); mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(2 * var(--tooth)) 51% repeat-x, linear-gradient(#000 0 0) top / 100% 50% no-repeat; }
+main > .top { display: block; text-align: center; padding-bottom: 1.25rem; margin: 0; border-bottom: 1px dashed var(--line); }
+h1 { font-size: 1.375rem; letter-spacing: 0; }
+.note { margin: 1rem 0 0; }
+.plan { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .5rem; padding: 1.25rem 0; border-bottom: 1px dashed var(--line); }
+.plan h2 { font-size: 1rem; }
+.plan::before { content: ""; order: 1; flex: 1 1 1.5rem; border-bottom: 2px dotted var(--line); }
+.price { order: 2; }
+.features { order: 3; flex: 0 0 100%; color: var(--muted); }
+.features li::before { content: "+ "; }
+.buy { order: 4; width: 100%; margin-top: .5rem; }
+#mine { margin-top: 1.5rem; }
+#mine .top { display: grid; gap: .75rem; }
+@media (max-width: 480px) { main { margin-block: 0; } }
