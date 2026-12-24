@@ -10,4 +10,4 @@ main > .top { padding: 2rem 0 0; }
 .price { font-size: 1.375rem; }
 .features { grid-column: 2; }
 .buy { grid-column: 2; justify-self: start; padding-inline: 1.5rem; }
-@media (max-width: 640px) { .plan { grid-template-columns: 1fr; } .plan > * { grid-column: 1; grid-row: auto; } }
+@media (max-width: 640px) { .plan { grid-template-columns: 1fr; } .plan :is(h2, .price, .features, .buy) { grid-column: 1; grid-row: auto; } }

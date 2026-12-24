@@ -26,7 +26,17 @@ var webFS embed.FS
 
 var styles = []string{"rows", "table", "ticket", "poster", "receipt"}
 
-var pageTemplate = template.Must(template.ParseFS(webFS, "web/page.html"))
+var pageTemplate = template.Must(template.New("page.html").Funcs(template.FuncMap{"split": splitPrice}).ParseFS(webFS, "web/page.html"))
+
+// splitPrice [Private]: "$9 / month" -> "$9", "/ month"; "9.99 USD" -> "9.99", "USD".
+func splitPrice(price string) [2]string {
+	for _, mark := range []string{"/", " a ", " per ", " USD", " KHR"} {
+		if i := strings.Index(price, mark); i > 0 {
+			return [2]string{strings.TrimSpace(price[:i]), strings.TrimSpace(price[i:])}
+		}
+	}
+	return [2]string{price}
+}
 
 // Config [Public]: settings and dependencies.
 type Config struct {

@@ -54,7 +54,7 @@ function show(payments) {
       if (change && 'noPlanChange' in app.dataset) return note(`Cancel your plan at ${company || 'the payment company'} first, then buy this one.`, true);
       if (change) return open('/portal', {});
       sessionStorage.setItem('pay-ui', JSON.stringify(payments));
-      await open('/checkout', { product: plan.dataset.id });
+      try { await open('/checkout', { product: plan.dataset.id }); } catch (err) { sessionStorage.removeItem('pay-ui'); throw err; }
     });
     button.disabled = current;
     plan.classList.toggle('current', current);
@@ -65,7 +65,7 @@ function show(payments) {
     name.textContent = plans.find(plan => plan.dataset.id === p.product)?.dataset.title || p.product;
     state.textContent = words[p.status] || p.status;
     state.className = p.status;
-    day.textContent = new Date(p.updated_at).toLocaleDateString();
+    day.textContent = new Date(p.updated_at).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' });
     day.className = 'muted';
     item.append(name, state, day);
     return item;
@@ -91,6 +91,8 @@ addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
 try {
   const payments = await load(), before = sessionStorage.getItem('pay-ui');
   show(payments);
+  const own = document.querySelector('.current .pick');
+  if (own) own.checked = true;
   sessionStorage.removeItem('pay-ui');
   if (before && payments) await waitForPayment(before, payments);
 } catch (err) {

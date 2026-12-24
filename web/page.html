@@ -12,12 +12,16 @@
 <main id="app" data-api="{{.API}}" data-login="{{.LoginURL}}"{{if .Many}} data-many{{end}} data-company="{{.Company}}"{{if .NoPlanChange}} data-no-plan-change{{end}}>
   <div class="top"><h1>{{.Title}}</h1><a href="{{.HomeURL}}">Back</a></div>
   <p id="note" class="note" role="status" hidden></p>
-  <div class="plans">{{range .Plans}}
-    <section class="plan" data-id="{{.ID}}" data-title="{{.Title}}"{{if .Subscription}} data-subscription{{end}}>
+  <div class="plans" style="--count:{{len .Plans}}">{{range $i, $plan := .Plans}}{{$price := split (or .Price "See price")}}
+    <section class="plan" style="--i:{{$i}}" data-id="{{.ID}}" data-title="{{.Title}}"{{if .Subscription}} data-subscription{{end}}>
+      <input type="radio" name="plan" class="pick" aria-label="{{.Title}}, {{or .Price "See price"}}" autocomplete="off"{{if not $i}} checked{{end}}>
       <h2>{{.Title}}</h2>
-      <div class="price">{{or .Price "See price"}}</div>
+      <div class="price">{{index $price 0}}{{with index $price 1}} <small>{{.}}</small>{{end}}</div>
+      <div class="detail">
+      <div class="picked" aria-hidden="true"><span>{{.Title}}</span><b>{{index $price 0}}</b><small>{{index $price 1}}</small></div>
       <div class="features">{{if .Features}}<ul>{{range .Features}}<li>{{.}}</li>{{end}}</ul>{{end}}</div>
       <button type="button" class="primary buy" aria-label="Buy {{.Title}}" disabled>Buy{{if $.Company}} with {{$.Company}}{{end}}</button>
+      </div>
     </section>{{end}}
   </div>
   <section id="mine" hidden>

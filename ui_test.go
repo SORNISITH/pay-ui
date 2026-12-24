@@ -89,3 +89,13 @@ func TestNoPortal(t *testing.T) {
 		}
 	}
 }
+
+func TestSplitPrice(t *testing.T) {
+	for price, want := range map[string][2]string{
+		"$9 / month": {"$9", "/ month"}, "$4 a month": {"$4", "a month"}, "$9/mo": {"$9", "/mo"}, "9.99 USD": {"9.99", "USD"}, "9 USD / month": {"9 USD", "/ month"}, "Free": {"Free"}, "/x": {"/x"}, "": {},
+	} {
+		if got := splitPrice(price); got != want {
+			t.Errorf("%q = %q", price, got)
+		}
+	}
+}

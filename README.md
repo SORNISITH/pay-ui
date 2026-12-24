@@ -40,8 +40,8 @@ err := payui.New(payui.Config{Router: router, API: "/api/pay", LoginURL: "/login
 
 | Style | Look |
 | --- | --- |
-| `rows` | one wide line per plan |
-| `table` | joined columns to compare |
+| `rows` | pick a plan in the list, a colored panel shows price, features and the button |
+| `table` | columns to compare, big prices |
 | `ticket` | ticket with the price on the stub |
 | `poster` | wide colored bands, very big names |
 | `receipt` | printed shop receipt |
@@ -73,6 +73,8 @@ payui.Config{
 
 ## Features
 
+- `Price`: `"$9 / month"`, `"$9 a month"` and `"9.99 USD"` show the number big and the rest small.
+- `--primary` and `--on-primary` in `CSS` change the color of buttons and panel.
 - Signed out: shows the plans, the button opens the login page.
 - Signed in: marks the current plan, lists the payments, opens the page to change the card, change the plan or cancel.
 - With a subscription, the other plans show "Change plan". Turn on "switch plans" in the customer portal of Stripe.
