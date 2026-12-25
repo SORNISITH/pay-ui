@@ -59,15 +59,15 @@ function show(payments) {
     button.disabled = current;
     plan.classList.toggle('current', current);
   }
-  $('mine').hidden = !payments || payments.length === 0;
+  $('mine').hidden = $('mine_link').hidden = !payments || payments.length === 0;
   $('payments').replaceChildren(...(payments || []).map(p => {
-    const item = document.createElement('li'), name = document.createElement('b'), state = document.createElement('span'), day = document.createElement('span');
+    const item = document.createElement('tr'), [name, cell, day] = ['td', 'td', 'td'].map(tag => item.appendChild(document.createElement(tag))), state = cell.appendChild(document.createElement('span'));
     name.textContent = plans.find(plan => plan.dataset.id === p.product)?.dataset.title || p.product;
     state.textContent = words[p.status] || p.status;
-    state.className = p.status;
-    day.textContent = new Date(p.updated_at).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' });
-    day.className = 'muted';
-    item.append(name, state, day);
+    name.className = 'wrap';
+    state.className = 'badge ' + ({ active: 'ok', paused: 'bad' }[p.status] || '');
+    day.textContent = new Date(p.updated_at).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+    day.className = 'num';
     return item;
   }));
 }
@@ -86,6 +86,9 @@ async function waitForPayment(before, payments) {
   note(JSON.stringify(payments) === before ? 'No new payment yet. If you paid, open this page again in a minute.' : 'Thank you! Your payment arrived.');
 }
 
+const menu = document.querySelector('.menu'), openMenu = open => { $('nav').classList.toggle('open', open); menu.setAttribute('aria-expanded', $('nav').classList.contains('open')); };
+menu.onclick = () => openMenu();
+$('nav').onclick = event => { if (event.target.tagName === 'A') openMenu(false); };
 if ($('manage')) click($('manage'), () => open('/portal', {}));
 addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
 try {

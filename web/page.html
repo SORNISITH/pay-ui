@@ -9,8 +9,13 @@
 {{if .CSS}}<style>{{.CSS}}</style>{{end}}
 </head>
 <body>
+<aside class="sidebar">
+  <div class="brand"><a href="#top">{{.Title}}</a><button type="button" class="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav">&#9776;</button></div>
+  <nav class="nav" id="nav"><a class="active" aria-current="page" href="#top">Plans</a><a href="#mine" id="mine_link" hidden>Your payments</a><a href="{{.HomeURL}}">Back</a></nav>
+</aside>
+<div class="page" id="top">
 <main id="app" data-api="{{.API}}" data-login="{{.LoginURL}}"{{if .Many}} data-many{{end}} data-company="{{.Company}}"{{if .NoPlanChange}} data-no-plan-change{{end}}>
-  <div class="top"><h1>{{.Title}}</h1><a href="{{.HomeURL}}">Back</a></div>
+  <div class="toolbar"><h1>{{.Title}}</h1></div>
   <p id="note" class="note" role="status" hidden></p>
   <div class="plans" style="--count:{{len .Plans}}">{{range $i, $plan := .Plans}}{{$price := split (or .Price "See price")}}
     <section class="plan" style="--i:{{$i}}" data-id="{{.ID}}" data-title="{{.Title}}"{{if .Subscription}} data-subscription{{end}}>
@@ -24,11 +29,12 @@
       </div>
     </section>{{end}}
   </div>
-  <section id="mine" hidden>
-    <div class="top"><h2>Your payments</h2>{{if .Manage}}<button type="button" id="manage">{{if .NoPlanChange}}Change card or cancel{{else}}Change card, change plan or cancel{{end}}</button>{{end}}</div>
-    <ul id="payments" class="payments"></ul>
+  <section id="mine" class="panel" hidden>
+    <div class="ph"><h2>Your payments</h2>{{if .Manage}}<button type="button" id="manage">{{if .NoPlanChange}}Change card or cancel{{else}}Change card, change plan or cancel{{end}}</button>{{end}}</div>
+    <div class="pb"><table><thead><tr><th>Plan</th><th>State</th><th class="num">Date</th></tr></thead><tbody id="payments"></tbody></table></div>
   </section>
 </main>
+</div>
 <script type="module" src="{{.Base}}/page.js"></script>
 </body>
 </html>

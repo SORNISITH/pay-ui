@@ -35,7 +35,7 @@ func TestPage(t *testing.T) {
 		if _, page := get(alone, "/billing"); !strings.Contains(page, "/billing/"+style+".css") || !strings.Contains(page, `data-theme="dark"`) {
 			t.Errorf("%s: wrong page", style)
 		}
-		if code, css := get(alone, "/billing/"+style+".css"); code != 200 || !strings.Contains(css, "--bg:") {
+		if code, css := get(alone, "/billing/"+style+".css"); code != 200 || !strings.Contains(css, ".plan") {
 			t.Errorf("%s.css = %d", style, code)
 		}
 	}

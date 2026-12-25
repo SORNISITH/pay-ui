@@ -1,14 +1,6 @@
-/* columns to compare: thick top line, big price, lines on the same height */
-:root { --width: 66rem; --bg: light-dark(#fff, #0d1b1c); --text: light-dark(#0f2325, #e6f1f0); --muted: light-dark(#53686a, #9db5b5); --line: light-dark(#d3dfde, #2c4445); --primary: light-dark(#00575c, #7fdcd3); --on-primary: light-dark(#fff, #06282a); --tint: light-dark(#dcf3ee, #143133); }
-main { padding-block: 3rem; }
-h1 { font-size: 2.75rem; letter-spacing: -.045em; }
-main > .top { margin-bottom: 2rem; }
-.plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: 2rem 1rem; }
-.plan { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; padding: 1.25rem 1rem 1rem; border-top: 4px solid var(--text); }
-.plan h2 { font-size: 1.125rem; }
-.price { padding: .75rem 0 1.5rem; font-size: 2.75rem; line-height: 1.05; letter-spacing: -.05em; }
-.price small { display: block; margin-top: .375rem; color: var(--muted); }
-.features li { padding: .5625rem 0; border-top: 1px solid var(--line); }
-.buy { align-self: end; width: 100%; margin-top: 1.25rem; }
-.plan.current { background: var(--tint); border-color: var(--primary); --line: color-mix(in srgb, var(--primary) 25%, transparent); }
-#mine { margin-top: 3.5rem; }
+/* one table to compare: a column for each plan, all lines on the same height */
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));background:var(--panel);border:1px solid var(--line);margin-bottom:1.25rem}
+.plan{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;outline:1px solid var(--line2)}
+.plan h2{background:var(--head);border-bottom:1px solid var(--line);padding:.5rem .95rem}.price{padding:.8rem .95rem;font-size:2.2rem;line-height:1.2}.price small{display:block}
+.features li{padding:.5rem .95rem;border-top:1px solid var(--line2)}.features li:nth-child(odd){background:var(--even)}
+.buy{align-self:end;margin:.95rem}.plan.current{outline:2px solid var(--green);z-index:1}.plan.current h2::after{content:"Your plan";float:right;font-size:.846rem;font-weight:normal;color:var(--green)}

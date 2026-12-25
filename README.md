@@ -1,6 +1,6 @@
 # pay-ui: Plans page for Go
 
-A ready page with your plans and the payments of the user, in five styles. The card form stays on the page of the payment company. It talks to the API of `pay-api`. Use it alone in a Gin app or let `pay-api` mount it.
+A ready page with your plans and the payments of the user, made like a dense control panel, in five layouts. The card form stays on the page of the payment company. It talks to the API of `pay-api`. Use it alone in a Gin app or let `pay-api` mount it.
 
 ![pay-ui](screenshot.png)
 
@@ -40,10 +40,10 @@ err := payui.New(payui.Config{Router: router, API: "/api/pay", LoginURL: "/login
 
 | Style | Look |
 | --- | --- |
-| `rows` | pick a plan in the list, a colored panel shows price, features and the button |
-| `table` | columns to compare, big prices |
-| `ticket` | ticket with the price on the stub |
-| `poster` | wide colored bands, very big names |
+| `rows` | price list on the left, a panel with price, features and the button on the right |
+| `table` | one table to compare, a column for each plan |
+| `ticket` | wide lines with a tear line, price and button on the stub |
+| `poster` | full-width lines, very big names |
 | `receipt` | printed shop receipt |
 
 ## Custom
@@ -74,7 +74,7 @@ payui.Config{
 ## Features
 
 - `Price`: `"$9 / month"`, `"$9 a month"` and `"9.99 USD"` show the number big and the rest small.
-- `--primary` and `--on-primary` in `CSS` change the color of buttons and panel.
+- `--primary` and `--on-primary` in `CSS` change the color of buttons and links, `--nav` the name block.
 - Signed out: shows the plans, the button opens the login page.
 - Signed in: marks the current plan, lists the payments, opens the page to change the card, change the plan or cancel.
 - With a subscription, the other plans show "Change plan". Turn on "switch plans" in the customer portal of Stripe.
