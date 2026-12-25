@@ -1,7 +1,7 @@
-/* wide lines with very big names, like a sign on the wall */
-.plans{border:1px solid var(--line);margin-bottom:1.25rem}
-.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(12rem,20rem);gap:.3rem 1.4rem;align-items:end;padding:1.7rem 1.4rem;background:var(--panel);border-bottom:1px solid var(--line)}.plan:last-child{border-bottom:0}.plan:nth-child(even){background:var(--head)}
-.plan h2{grid-row:1/4;align-self:center;font-size:clamp(3rem,8vw,6.5rem);line-height:1;letter-spacing:-.06em}
-.price{font-size:1.7rem}.features{grid-column:2}.features li{padding:.15rem 0}.buy{grid-column:2;justify-self:start;margin-top:.6rem;padding-inline:1.4rem}
-.plan.current{border-left:6px solid var(--green)}
-@media(max-width:760px){.plan{grid-template-columns:minmax(0,1fr);padding:1.25rem .8rem}.plan :is(h2,.price,.features,.buy){grid-column:1;grid-row:auto}.plan h2{font-size:3rem}}
+/* very big names, one color block for each plan */
+.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(12rem,20rem);grid-template-rows:auto auto 1fr;gap:.4rem 1.5rem;margin-bottom:var(--gap);padding:2rem;border-radius:var(--nz-round,0);border:var(--nz-border,1px solid var(--line));background:var(--panel)}
+.plan:nth-child(3n+1){background:color-mix(in srgb,var(--primary) 20%,var(--panel))}.plan:nth-child(3n+2){background:color-mix(in srgb,var(--amber) 20%,var(--panel))}.plan:nth-child(3n){background:color-mix(in srgb,var(--green) 20%,var(--panel))}
+.plan h2{grid-row:1/4;align-self:end;font-size:clamp(3.2rem,9vw,7rem);line-height:.95;letter-spacing:-.055em}
+.price{font-size:2rem;line-height:1.2;letter-spacing:-.02em}.price small,.features{color:var(--text)}.features{grid-column:2}.features li::before{border-color:currentColor}
+.buy{grid-column:2;justify-self:start;align-self:end;margin-top:.9rem;padding-inline:1.6rem;background:var(--text);border-color:var(--text);color:var(--bg)}.buy:hover:enabled{background:var(--text)}.current .buy{background:none;border-color:currentColor;color:var(--text)}
+@media(max-width:760px){.plan{grid-template:none/minmax(0,1fr);padding:1.4rem}.plan :is(h2,.price,.features,.buy){grid-column:1;grid-row:auto}.plan h2{margin-bottom:.8rem}}

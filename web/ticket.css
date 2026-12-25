@@ -1,8 +1,7 @@
-/* one wide ticket for each plan: tear line, then the stub with price and button */
+/* one ticket for each plan: a tear line, then the stub with price and button */
 :root{--stub:15rem}
-.plan{display:grid;grid-template-columns:minmax(0,1fr) var(--stub);grid-template-rows:auto 1fr auto;background:linear-gradient(90deg,var(--panel) calc(100% - var(--stub)),var(--head) 0);border:1px solid var(--line);margin-bottom:.8rem}
-.plan::before{content:"";grid-area:1/2/4;border-left:2px dashed var(--edge);pointer-events:none}
-.plan h2{grid-area:1/1;padding:.8rem 1.1rem .3rem;font-size:1.385rem}.features{grid-area:2/1/4;padding:0 1.1rem .8rem}.features ul{columns:2 13rem}.features li{padding:.15rem 0}.features li::before{content:"+ ";color:var(--muted)}
-.price,.buy{grid-column:2;margin-inline:1.1rem}.price{grid-row:1/3;align-self:center;padding:.8rem 0;font-size:1.7rem;line-height:1.25}.price small{display:block}.buy{grid-row:3;margin-bottom:.95rem}
-.plan.current{border-color:var(--green)}
-@media(max-width:560px){:root{--stub:10.5rem}.plan h2,.features{padding-inline:.8rem}.price,.buy{margin-inline:.7rem}.price{font-size:1.385rem}}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) var(--stub);grid-template-rows:auto 1fr auto;margin-bottom:var(--gap);border:var(--nz-border,1px solid var(--line));background:linear-gradient(90deg,var(--panel) calc(100% - var(--stub)),color-mix(in srgb,var(--primary) 14%,var(--panel)) 0);border-radius:var(--nz-round,0)}
+.plan::before{content:"";grid-area:1/2/4;margin:1rem 0;border-left:2px dashed var(--edge);pointer-events:none}
+.plan h2{grid-area:1/1;padding:1.2rem 1.4rem .3rem;font-size:1.5rem;letter-spacing:-.01em}.features{grid-area:2/1/4;padding:0 1.4rem 1.2rem}.features ul{columns:2 13rem}.features li{break-inside:avoid}
+.price,.buy{grid-column:2;margin-inline:1.4rem}.price{grid-row:1/3;align-self:center;padding:1rem 0 .6rem;font-size:2.1rem;line-height:1.2;letter-spacing:-.02em}.price small{display:block}.buy{grid-row:3;margin-bottom:1.2rem}
+@media(max-width:560px){:root{--stub:10rem}.plan h2,.features{padding-inline:1rem .8rem}.price,.buy{margin-inline:.9rem}.price{font-size:1.6rem}.buy{padding-inline:.4rem}}

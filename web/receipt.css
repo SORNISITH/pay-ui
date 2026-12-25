@@ -1,5 +1,6 @@
 /* a printed receipt: dots lead from the name to the price */
-main{max-width:36rem;margin:auto}.plans{background:var(--panel);border:1px solid var(--line);border-top:4px double var(--edge);border-bottom:4px double var(--edge);padding:0 1.4rem;margin-bottom:1.25rem}
-.plan{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem .6rem;padding:1.25rem 0;border-bottom:1px dashed var(--edge)}.plan:last-child{border-bottom:0}
-.plan h2{font-size:1.15rem}.plan::before{content:"";order:1;flex:1 1 1.5rem;border-bottom:2px dotted var(--edge)}.price{order:2}
-.features{order:3;flex:0 0 100%;color:var(--muted)}.features li::before{content:"+ "}.buy{order:4;width:100%;margin-top:.6rem}
+main{max-width:34rem;margin:auto}
+.plans{background:var(--panel);padding:.8rem 1.6rem 1.6rem;border:var(--nz-border,1px solid var(--line));border-radius:var(--nz-round,0)}
+.plan{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem .6rem;padding:1.3rem 0}.plan+.plan{border-top:2px dashed var(--line)}
+.plan h2{font-size:1.25rem}.plan::before{content:"";order:1;flex:1 1 1.5rem;border-bottom:2px dotted var(--edge)}.price{order:2;font-size:1.25rem}
+.features{order:3;flex:0 0 100%;color:var(--muted)}.buy{order:4;width:100%;margin-top:.7rem}

@@ -1,6 +1,5 @@
-/* one table to compare: a column for each plan, all lines on the same height */
-.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));background:var(--panel);border:1px solid var(--line);margin-bottom:1.25rem}
-.plan{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;outline:1px solid var(--line2)}
-.plan h2{background:var(--head);border-bottom:1px solid var(--line);padding:.5rem .95rem}.price{padding:.8rem .95rem;font-size:2.2rem;line-height:1.2}.price small{display:block}
-.features li{padding:.5rem .95rem;border-top:1px solid var(--line2)}.features li:nth-child(odd){background:var(--even)}
-.buy{align-self:end;margin:.95rem}.plan.current{outline:2px solid var(--green);z-index:1}.plan.current h2::after{content:"Your plan";float:right;font-size:.846rem;font-weight:normal;color:var(--green)}
+/* plans side by side, all lines on the same height */
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:var(--gap)}
+.plan{box-shadow:var(--nz-shadow,none);display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;padding:1.4rem;background:var(--panel);border:var(--nz-border,1px solid var(--line));border-radius:var(--nz-round,0)}
+.price{padding:.3rem 0 .8rem;margin-bottom:.7rem;border-bottom:1px solid var(--line);font-size:2.7rem;line-height:1.15;letter-spacing:-.03em}.price small{display:block;line-height:1.5}
+.buy{align-self:end;margin-top:1.4rem}.plan.current{border-color:var(--green);outline:1px solid var(--green)}

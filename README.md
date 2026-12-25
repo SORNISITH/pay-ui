@@ -1,6 +1,6 @@
 # pay-ui: Plans page for Go
 
-A ready page with your plans and the payments of the user, made like a dense control panel, in five layouts. The card form stays on the page of the payment company. It talks to the API of `pay-api`. Use it alone in a Gin app or let `pay-api` mount it.
+A ready page with your plans and the payments of the user, made of clean cards, in five layouts. The card form stays on the page of the payment company. It talks to the API of `pay-api`. Use it alone in a Gin app or let `pay-api` mount it.
 
 ![pay-ui](screenshot.png)
 
@@ -40,10 +40,10 @@ err := payui.New(payui.Config{Router: router, API: "/api/pay", LoginURL: "/login
 
 | Style | Look |
 | --- | --- |
-| `rows` | price list on the left, a panel with price, features and the button on the right |
-| `table` | one table to compare, a column for each plan |
-| `ticket` | wide lines with a tear line, price and button on the stub |
-| `poster` | full-width lines, very big names |
+| `rows` | plans to choose on the left, a card with price, features and the button on the right |
+| `table` | cards side by side, all lines on the same height |
+| `ticket` | tickets with a tear line, price and button on the stub |
+| `poster` | very big names, a color for each plan |
 | `receipt` | printed shop receipt |
 
 ## Custom
@@ -55,6 +55,15 @@ payui.Config{
 	Order: []string{"basic", "pro", "team"},
 	CSS:   ":root{--primary:#0a7d55}",
 }
+```
+
+## Theme
+
+Colors, font, gap, corners, borders and shadows come from [theme-ui](https://github.com/SORNISITH/theme-ui). Without it: the default look, light or dark.
+
+```go
+themeui.New(themeui.Config{Router: router, Theme: themeui.Nord}).Init() // all UI modules
+payui.Config{CSS: themeui.Dracula.CSS()}   // only this one
 ```
 
 ## API
