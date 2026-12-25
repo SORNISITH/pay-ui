@@ -9,4 +9,5 @@
 .picked{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .5rem;margin-bottom:.8rem}.picked span{flex:0 0 100%;font-weight:600;color:var(--muted)}.picked b{font-size:3.2rem;line-height:1.15;letter-spacing:-.03em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.picked small{font-size:1rem;color:var(--muted)}
 .features{margin-bottom:1.5rem}.buy{margin-top:auto}
 @media(max-width:760px){.plans{grid-template:none/minmax(0,1fr) auto}.plan{--row:calc(var(--i)*2 + 1)}.plan h2{padding-right:.5rem}.detail{display:none;grid-area:calc(var(--row) + 1)/1/auto/3;padding:.25rem 1.1rem 1.1rem;border:0;background:none}.pick:checked~.detail{display:flex}.picked{display:none}.features{margin-bottom:1rem}}
-[data-card] .plans:not(:has(+.panel:not([hidden]))){margin-bottom:calc(-1*var(--gap))!important}
+[data-card] .plans:not(:has(+.panel:not([hidden]))) .plan:last-child :is(.pick:not(:checked),.pick:not(:checked)~*,.detail){margin-bottom:0}
+@media(min-width:761px){[data-card] .plans:not(:has(+.panel:not([hidden]))) :is(.detail,.plan:last-child>*){margin-bottom:0}}
