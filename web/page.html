@@ -9,13 +9,9 @@
 {{if .CSS}}<style>{{.CSS}}</style>{{end}}
 </head>
 <body>
-<aside class="sidebar">
-  <div class="brand"><a href="#top">{{.Title}}</a><button type="button" class="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav">&#9776;</button></div>
-  <nav class="nav" id="nav"><a class="active" aria-current="page" href="#top">Plans</a><a href="#mine" id="mine_link" hidden>Your payments</a><a href="{{.HomeURL}}">Back</a></nav>
-</aside>
-<div class="page" id="top">
+<div class="page">
 <main id="app" data-api="{{.API}}" data-login="{{.LoginURL}}"{{if .Many}} data-many{{end}} data-company="{{.Company}}"{{if .NoPlanChange}} data-no-plan-change{{end}}>
-  <div class="toolbar"><h1>{{.Title}}</h1></div>
+  <div class="toolbar"><h1>{{.Title}}</h1><a href="{{.HomeURL}}">Back</a></div>
   <p id="note" class="note" role="status" hidden></p>
   <div class="plans" style="--count:{{len .Plans}}">{{range $i, $plan := .Plans}}{{$price := split (or .Price "See price")}}
     <section class="plan" style="--i:{{$i}}" data-id="{{.ID}}" data-title="{{.Title}}"{{if .Subscription}} data-subscription{{end}}>

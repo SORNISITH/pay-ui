@@ -74,7 +74,7 @@ payui.Config{
 ## Features
 
 - `Price`: `"$9 / month"`, `"$9 a month"` and `"9.99 USD"` show the number big and the rest small.
-- `--primary` and `--on-primary` in `CSS` change the color of buttons and links, `--nav` the name block.
+- `--primary` and `--on-primary` in `CSS` change the color of buttons and links.
 - Signed out: shows the plans, the button opens the login page.
 - Signed in: marks the current plan, lists the payments, opens the page to change the card, change the plan or cancel.
 - With a subscription, the other plans show "Change plan". Turn on "switch plans" in the customer portal of Stripe.

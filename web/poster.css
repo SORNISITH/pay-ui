@@ -1,8 +1,7 @@
-/* full-width lines with very big names, like a sign on the wall */
-main{padding:0 0 1.25rem}.page .toolbar,.note,#mine{margin-inline:1.4rem}.page .toolbar{padding-top:1.25rem}#mine{margin-top:1.25rem}
-.plans{border-block:1px solid var(--line)}
+/* wide lines with very big names, like a sign on the wall */
+.plans{border:1px solid var(--line);margin-bottom:1.25rem}
 .plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(12rem,20rem);gap:.3rem 1.4rem;align-items:end;padding:1.7rem 1.4rem;background:var(--panel);border-bottom:1px solid var(--line)}.plan:last-child{border-bottom:0}.plan:nth-child(even){background:var(--head)}
 .plan h2{grid-row:1/4;align-self:center;font-size:clamp(3rem,8vw,6.5rem);line-height:1;letter-spacing:-.06em}
 .price{font-size:1.7rem}.features{grid-column:2}.features li{padding:.15rem 0}.buy{grid-column:2;justify-self:start;margin-top:.6rem;padding-inline:1.4rem}
 .plan.current{border-left:6px solid var(--green)}
-@media(max-width:760px){.page .toolbar,.note,#mine{margin-inline:.6rem}.page .toolbar{padding-top:.8rem}.plan{grid-template-columns:minmax(0,1fr);padding:1.25rem .8rem}.plan :is(h2,.price,.features,.buy){grid-column:1;grid-row:auto}.plan h2{font-size:3rem}}
+@media(max-width:760px){.plan{grid-template-columns:minmax(0,1fr);padding:1.25rem .8rem}.plan :is(h2,.price,.features,.buy){grid-column:1;grid-row:auto}.plan h2{font-size:3rem}}
