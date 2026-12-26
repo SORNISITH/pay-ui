@@ -11,9 +11,9 @@
 <body>
 <div class="page">
 <main id="app" data-api="{{.API}}" data-login="{{.LoginURL}}"{{if .Many}} data-many{{end}} data-company="{{.Company}}"{{if .NoPlanChange}} data-no-plan-change{{end}}>
-  <div class="toolbar"><h1>{{.Title}}</h1><a href="{{.HomeURL}}">Back</a></div>
-  <p id="note" class="note" role="status" hidden></p>
-  <div class="plans" style="--count:{{len .Plans}}">{{range $i, $plan := .Plans}}{{$price := split (or .Price "See price")}}
+  <div part="title" class="toolbar"><h1>{{.Title}}</h1><a href="{{.HomeURL}}">Back</a></div>
+  <p part="message" id="note" class="note" role="status" hidden></p>
+  <div part="plans" class="plans" style="--count:{{len .Plans}}">{{range $i, $plan := .Plans}}{{$price := split (or .Price "See price")}}
     <section class="plan" style="--i:{{$i}}" data-id="{{.ID}}" data-title="{{.Title}}"{{if .Subscription}} data-subscription{{end}}>
       <input type="radio" name="plan" class="pick" aria-label="{{.Title}}, {{or .Price "See price"}}" autocomplete="off"{{if not $i}} checked{{end}}>
       <h2>{{.Title}}</h2>
@@ -25,7 +25,7 @@
       </div>
     </section>{{end}}
   </div>
-  <section id="mine" class="panel" hidden>
+  <section part="payments" id="mine" class="panel" hidden>
     <div class="ph"><h2>Your payments</h2>{{if .Manage}}<button type="button" id="manage">{{if .NoPlanChange}}Change card or cancel{{else}}Change card, change plan or cancel{{end}}</button>{{end}}</div>
     <div class="pb"><table><thead><tr><th>Plan</th><th>State</th><th class="num">Date</th></tr></thead><tbody id="payments"></tbody></table></div>
   </section>
