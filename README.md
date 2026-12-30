@@ -1,5 +1,7 @@
 # pay-ui: Plans page for Go
 
+**[Example](https://sornisith.github.io/example/pay-ui)**
+
 A ready page with your plans and the payments of the user, made of clean cards, in five layouts. The card form stays on the page of the payment company. It talks to the API of `pay-api`. Use it alone in a Gin app or let `pay-api` mount it.
 
 ![pay-ui](screenshot.png)
